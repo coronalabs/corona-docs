@@ -68,6 +68,9 @@
 <li><a href="#disabling-file-access">Disabling File Access</a></li>
 <li><a href="#large-heap">Large Heap</a></li>
 <li><a href="#foldables">Foldables</a></li>
+<li><a href="#code-shrinking-r8">Code Shrinking (R8)</a><ul>
+<li><a href="#custom-keep-rules">Custom Keep Rules</a></li>
+</ul></li>
 <li><a href="#android-directives">Android Directives</a></li>
 </ul></li>
 <li><a href="#plugins-supported-platforms">Plugins — Supported Platforms</a><ul>
@@ -270,6 +273,37 @@ Note
 </div>
 <p>Jetpack WindowManager requires Android 6.0 (API 23). If <code>minSdkVersion</code> is lower than <code>"23"</code>, the build raises it to <code>"23"</code> and prints a warning.</p>
 </div>
+<p><a id="minify"></a></p>
+</section>
+<section id="code-shrinking-r8" class="level3">
+<h3>Code Shrinking (R8)</h3>
+<p>To shrink, obfuscate, and optimize the Java/Kotlin code of your app with <a href="https://developer.android.com/topic/performance/app-optimization/enable-app-optimization">R8</a>, add the <code>minify</code> key with a value of <code>true</code>. Requires <code>Solar2D 2026.3739</code> or later; earlier builds ignore the key.</p>
+<pre class="highlight: [5]; first-line: 1; gutter: false; brush: lua;">settings =
+{
+    android =
+    {
+        minify = true,
+    },
+}</pre>
+<p>This is off by default. Turn it on if Google Play reports that your app does not meet its <a href="https://support.google.com/googleplay/android-developer/answer/17492799">code optimization requirement</a>, which applies to games with more than 50 MB of DEX code and other apps with more than 10 MB, or if you simply want a smaller app. It applies to every Android target store, including Amazon and Samsung.</p>
+<p>When <code>minify</code> is enabled:</p>
+<ul>
+<li>The Solar2D engine, classes in <code>plugin.*</code> packages, plugin <code>LuaLoader</code> classes, and the Amazon and Samsung store SDKs are kept as they are. Other code, such as advertising and analytics SDKs, is processed using the rules those libraries provide.</li>
+<li>Resources are not shrunk, since Lua code and plugins look them up by name.</li>
+<li>An <code>[AppName].mapping.txt</code> file is saved next to the <code>.apk</code>/<code>.aab</code>. Keep it for each release: you need it to read obfuscated stack traces. App bundles (<code>.aab</code>) already include it, so Google Play can deobfuscate crash reports on its own.</li>
+</ul>
+<div class="guide-notebox-imp">
+<div class="notebox-title-imp">
+Important
+</div>
+<p>Test your app thoroughly on a device after enabling <code>minify</code>. A plugin that bundles a <nobr>third-party</nobr> SDK without keep rules can build successfully and then fail at runtime, typically with a <code>ClassNotFoundException</code>, <code>NoSuchMethodError</code>, or <code>NullPointerException</code> when the plugin is first used.</p>
+</div>
+<section id="custom-keep-rules" class="level5">
+<h5>Custom Keep Rules</h5>
+<p>If a plugin or library stops working with <code>minify</code> enabled, you can add your own R8/ProGuard rules in a file named <code>proguard-rules.pro</code> inside the <a href="../../../guide/distribution/androidResources/index.html">AndroidResources</a> folder of your project:</p>
+<pre class="brush: lua;">-keep class com.example.sdk.** { *; }</pre>
+<p>Plugin developers can ship rules with a plugin by including a <code>proguard*.pro</code> or <code>proguard*.txt</code> file (for example <code>proguard-rules.pro</code>) at the top level of the plugin’s Android package, next to its <code>.jar</code> and <code>metadata.lua</code>.</p>
+</section>
 </section>
 <section id="android-directives" class="level3">
 <h3>Android Directives</h3>

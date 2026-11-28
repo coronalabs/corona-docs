@@ -231,6 +231,47 @@ Jetpack&nbsp;WindowManager requires Android&nbsp;6.0 (API&nbsp;23). If `minSdkVe
 
 </div>
 
+<a id="minify"></a>
+
+### Code Shrinking (R8)
+
+To shrink, obfuscate, and optimize the Java/Kotlin code of your app with [R8](https://developer.android.com/topic/performance/app-optimization/enable-app-optimization), add the `minify` key with a value of `true`. Requires `Solar2D 2026.3739` or later; earlier builds ignore the key.
+
+``````{ brush="lua" gutter="false" first-line="1" highlight="[5]" }
+settings =
+{
+	android =
+	{
+		minify = true,
+	},
+}
+``````
+
+This is off by default. Turn it on if Google&nbsp;Play reports that your app does not meet its [code optimization requirement](https://support.google.com/googleplay/android-developer/answer/17492799), which applies to games with more than 50&nbsp;MB of DEX code and other apps with more than 10&nbsp;MB, or if you simply want a smaller app. It applies to every Android target store, including Amazon and Samsung.
+
+When `minify` is enabled:
+
+* The Solar2D engine, classes in `plugin.*` packages, plugin `LuaLoader` classes, and the Amazon and Samsung store SDKs are kept as they are. Other code, such as advertising and analytics SDKs, is processed using the rules those libraries provide.
+* Resources are not shrunk, since Lua code and plugins look them up by name.
+* An `[AppName].mapping.txt` file is saved next to the `.apk`/`.aab`. Keep it for each release: you need it to read obfuscated stack traces. App bundles (`.aab`) already include it, so Google&nbsp;Play can deobfuscate crash reports on its own.
+
+<div class="guide-notebox-imp">
+<div class="notebox-title-imp">Important</div>
+
+Test your app thoroughly on a device after enabling `minify`. A plugin that bundles a <nobr>third-party</nobr> SDK without keep rules can build successfully and then fail at runtime, typically with a `ClassNotFoundException`, `NoSuchMethodError`, or `NullPointerException` when the plugin is first used.
+
+</div>
+
+##### Custom Keep Rules
+
+If a plugin or library stops working with `minify` enabled, you can add your own R8/ProGuard rules in a file named `proguard-rules.pro` inside the [AndroidResources][guide.distribution.androidResources] folder of your project:
+
+``````
+-keep class com.example.sdk.** { *; }
+``````
+
+Plugin developers can ship rules with a plugin by including a `proguard*.pro` or `proguard*.txt` file (for example `proguard-rules.pro`) at the top level of the plugin's Android package, next to its `.jar` and `metadata.lua`.
+
 ### Android Directives
 
 <div class="guide-notebox-imp">

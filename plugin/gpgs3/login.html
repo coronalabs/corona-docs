@@ -101,7 +101,8 @@
 </blockquote>
 <section id="overview" class="level2">
 <h2>Overview</h2>
-<p>Attempts to log in the current player.</p>
+<p>Attempts to log in the current player with Google Play Games Services.</p>
+<p>The player is normally signed in automatically when the app starts, so <code>gpgs.login()</code> without <code>userInitiated</code> only reports whether that worked.</p>
 </section>
 <section id="syntax" class="level2">
 <h2>Syntax</h2>
@@ -119,7 +120,7 @@
 </section>
 <section id="usedrive-optional" class="level5">
 <h5>useDrive <sub><sup>(optional)</sup></sub></h5>
-<p><em><a href="../../api/type/Boolean.html">Boolean</a>.</em> If <code>true</code> will request Google Drive Access. This is needed for <a href="../../plugin/gpgs3/snapshots/index.html">Snapshots</a>.</p>
+<p><em><a href="../../api/type/Boolean.html">Boolean</a>.</em> Deprecated and ignored. <a href="../../plugin/gpgs3/snapshots/index.html">Snapshots</a> no longer need a separate Google Drive login.</p>
 </section>
 <section id="listener-optional" class="level5">
 <h5>listener <sub><sup>(optional)</sup></sub></h5>

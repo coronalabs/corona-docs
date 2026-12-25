@@ -94,7 +94,8 @@
 </blockquote>
 <section id="overview" class="level2">
 <h2>Overview</h2>
-<p>Logs out the current player.</p>
+<p>Logs out the current player from your app.</p>
+<p>Google Play Games Services v2 does not let games sign the player out of their Google Play Games account. After this call the plugin acts as logged out until <a href="../../plugin/gpgs3/login.html">gpgs.login()</a> is called with <code>userInitiated = true</code> or the app is restarted. Players can manage automatic sign-in from the Google Play Games settings on their device.</p>
 </section>
 <section id="syntax" class="level2">
 <h2>Syntax</h2>

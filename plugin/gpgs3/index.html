@@ -63,6 +63,8 @@
 <li><a href="#gpgs.isconnectedlistenerplugin.gpgs3.isconnected"><span>gpgs.isConnected(listener)</span></a></li>
 <li><a href="#gpgs.isauthenticatedplugin.gpgs3.isauthenticated"><span>gpgs.isAuthenticated()</span></a></li>
 <li><a href="#gpgs.loginplugin.gpgs3.login"><span>gpgs.login()</span></a></li>
+<li><a href="#gpgs.logoutplugin.gpgs3.logout"><span>gpgs.logout()</span></a></li>
+<li><a href="#gpgs.getserverauthcodeplugin.gpgs3.getserverauthcode"><span>gpgs.getServerAuthCode()</span></a></li>
 </ul></li>
 <li><a href="#no-longer-supported-functions">No longer supported functions</a><ul>
 <li><a href="#gpgs.setpopupposition">gpgs.setPopupPosition()</a></li>
@@ -90,7 +92,7 @@
 <li><a href="#gpgs.isconnectedlistenerplugin.gpgs3.isconnected-1"><span>gpgs.isConnected(listener)</span></a></li>
 <li><a href="#gpgs.isauthenticatedplugin.gpgs3.isauthenticated-1"><span>gpgs.isAuthenticated()</span></a></li>
 <li><a href="#gpgs.loginparamsplugin.gpgs3.login"><span>gpgs.login(params)</span></a></li>
-<li><a href="#gpgs.logoutplugin.gpgs3.logout"><span>gpgs.logout()</span></a></li>
+<li><a href="#gpgs.logoutplugin.gpgs3.logout-1"><span>gpgs.logout()</span></a></li>
 <li><a href="#gpgs.getaccountnamelistenerplugin.gpgs3.getaccountname"><span>gpgs.getAccountName(listener)</span></a></li>
 <li><a href="#gpgs.getserverauthcodeparamsplugin.gpgs3.getserverauthcode"><span>gpgs.getServerAuthCode(params)</span></a></li>
 <li><a href="#gpgs.loadimageparamsplugin.gpgs3.loadimage"><span>gpgs.loadImage(params)</span></a></li>
@@ -151,7 +153,8 @@
 </div>
 <div class="docs-tip-inner-right">
 <p>If you encounter <nobr>Google Play Games Services</nobr> login issues/errors after implementing this plugin, ensure that you have enabled <nobr><strong>Google Play Developer API</strong></nobr> within the <a href="https://console.developers.google.com/">Google Play Developer Console</a>.</p>
-<p>Also, in order to use <a href="../../plugin/gpgs3/snapshots/index.html">snapshots</a> you must add <strong>Drive API</strong> within the <a href="https://console.developers.google.com/">Google Play Developer Console</a>.</p>
+<p>To use <a href="../../plugin/gpgs3/snapshots/index.html">snapshots</a>, turn on <strong>Saved Games</strong> for your game in the <a href="https://play.google.com/console/">Google Play Console</a> under Play Games Services configuration.</p>
+<p>This plugin requires Android 7.0 (API level 24) or higher. If your <code>build.settings</code> sets a lower <code>minSdkVersion</code>, it is raised to 24 when the app is built.</p>
 </div>
 </div>
 <div class="guide-notebox-imp">
@@ -175,11 +178,19 @@ Important
 </section>
 <section id="gpgs.isauthenticatedplugin.gpgs3.isauthenticated" class="level4">
 <h4><a href="../../plugin/gpgs3/isAuthenticated.html">gpgs.isAuthenticated()</a></h4>
-<p>isAuthenticated is actually the same but it should be noted that isAuthenticated only applies for logins in via <a href="../../plugin/gpgs3/login.html">gpgs.login()</a>. This is important for <a href="../../plugin/gpgs3/snapshots/index.html">Snapshots</a> which is needed to use <a href="../../plugin/gpgs3/login.html">gpgs.login()</a> for requesting <strong>Drive API</strong> access.</p>
+<p>Returns the result of the last sign-in check, whether the player was signed in automatically by <a href="../../plugin/gpgs3/init.html">gpgs.init()</a> or by <a href="../../plugin/gpgs3/login.html">gpgs.login()</a>.</p>
 </section>
 <section id="gpgs.loginplugin.gpgs3.login" class="level4">
 <h4><a href="../../plugin/gpgs3/login.html">gpgs.login()</a></h4>
-<p>There is a new <code>useDrive</code> param which is need for <a href="../../plugin/gpgs3/snapshots/index.html">Snapshots</a>. It is import to note that the Drive scope is not added by default and you must set the <code>useDrive</code> param to <code>true</code>.</p>
+<p>Signs in through Google Play Games Services v2. The old Google Sign-In API is no longer used. The <code>useDrive</code> param is ignored, because <a href="../../plugin/gpgs3/snapshots/index.html">Snapshots</a> no longer need a separate Drive login.</p>
+</section>
+<section id="gpgs.logoutplugin.gpgs3.logout" class="level4">
+<h4><a href="../../plugin/gpgs3/logout.html">gpgs.logout()</a></h4>
+<p>Google Play Games Services v2 has no sign-out. Logging out only applies to your app, until the next user initiated login or app restart.</p>
+</section>
+<section id="gpgs.getserverauthcodeplugin.gpgs3.getserverauthcode" class="level4">
+<h4><a href="../../plugin/gpgs3/getServerAuthCode.html">gpgs.getServerAuthCode()</a></h4>
+<p>The code no longer includes access to the player’s email address or Google Drive.</p>
 </section>
 </section>
 <section id="no-longer-supported-functions" class="level3">
@@ -222,11 +233,12 @@ Important
     },
 }</pre>
 <p>Additionally, you must specify the <nobr>Google Play Games App ID</nobr> in the <code>android</code> table of <code>build.settings</code> as the <code>googlePlayGamesAppId</code> key:</p>
-<pre class="highlight: [5]; first-line: 1; gutter: false; brush: lua;">settings = {
+<pre class="highlight: [5,6]; first-line: 1; gutter: false; brush: lua;">settings = {
 
     android =
     {
         googlePlayGamesAppId = "YOUR_APPLICATION_ID",
+        minSdkVersion = "24",
     },
 }</pre>
 </section>
@@ -273,7 +285,7 @@ Important
 <section id="gpgs.loginparamsplugin.gpgs3.login" class="level4">
 <h4><a href="../../plugin/gpgs3/login.html">gpgs.login(params)</a></h4>
 </section>
-<section id="gpgs.logoutplugin.gpgs3.logout" class="level4">
+<section id="gpgs.logoutplugin.gpgs3.logout-1" class="level4">
 <h4><a href="../../plugin/gpgs3/logout.html">gpgs.logout()</a></h4>
 </section>
 <section id="gpgs.getaccountnamelistenerplugin.gpgs3.getaccountname" class="level4">

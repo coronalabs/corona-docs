@@ -62,6 +62,7 @@
 </ul></li>
 <li><a href="#parameter-reference">Parameter Reference</a><ul>
 <li><a href="#serverid-required">serverId <sub><sup>(required)</sup></sub></a></li>
+<li><a href="#forcerefreshtoken-optional">forceRefreshToken <sub><sup>(optional)</sup></sub></a></li>
 <li><a href="#listener-optional">listener <sub><sup>(optional)</sup></sub></a></li>
 </ul></li>
 </ul></li>
@@ -100,7 +101,8 @@
 </blockquote>
 <section id="overview" class="level2">
 <h2>Overview</h2>
-<p>Requests a special authentication code for a custom server that uses Google’s OAuth Client api.</p>
+<p>Requests a special authentication code for a custom server that uses Google’s OAuth Client api. The player must be logged in.</p>
+<p>The code gives your server access to Google Play Games Services only. It does not include the player’s email address or Google Drive.</p>
 </section>
 <section id="syntax" class="level2">
 <h2>Syntax</h2>
@@ -115,6 +117,10 @@
 <section id="serverid-required" class="level5">
 <h5>serverId <sub><sup>(required)</sup></sub></h5>
 <p><em><a href="../../api/type/String.html">String</a>.</em> Custom server’s OAuth client id.</p>
+</section>
+<section id="forcerefreshtoken-optional" class="level5">
+<h5>forceRefreshToken <sub><sup>(optional)</sup></sub></h5>
+<p><em><a href="../../api/type/Boolean.html">Boolean</a>.</em> If <code>true</code>, your server receives a refresh token when it exchanges the code. Default is <code>false</code>.</p>
 </section>
 <section id="listener-optional" class="level5">
 <h5>listener <sub><sup>(optional)</sup></sub></h5>

@@ -10,7 +10,7 @@
 
 ## Overview
 
-Returns Boolean - `true` if the current user is currently logged in.
+Returns Boolean - `true` if the player was logged in at the last check. The check is made by [gpgs.init()][plugin.gpgs3.init], [gpgs.login()][plugin.gpgs3.login] and [gpgs.isConnected()][plugin.gpgs3.isConnected]. It finishes shortly after `gpgs.init()` returns, so use [gpgs.isConnected()][plugin.gpgs3.isConnected] with a listener to get an up to date result.
 
 ## Syntax
 
